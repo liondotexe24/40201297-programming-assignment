@@ -14,41 +14,117 @@ public class LeoUnit1 {
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-        String[] months = new String[]{"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
-        int[] temp1 = new int[12];
-        int[] temp2 = new int[12];
+        String[] monthsArray = new String[]{"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+        int[] temperature1Array = new int[12];
+        int[] temperature2Array = new int[12];
 
         for (int i = 0; i < 12; i++) //entering user data
         {
-            System.out.println(i);
+            System.out.println(i); //this is for testing, remove at some point
 
-            System.out.println("enter the temperature " + months[i] + " for the first year");
-            temp1[i] = scanner.nextInt();
+            System.out.print("enter the temperature " + monthsArray[i] + " for the first year: ");
+            temperature1Array[i] = scanner.nextInt();
 
-            System.out.println("enter the temperature " + months[i] + " for the second year");
-            temp2[i] = scanner.nextInt();
+            System.out.print("enter the temperature " + monthsArray[i] + " for the second year: ");
+            temperature2Array[i] = scanner.nextInt();
         }
 
-        System.out.println(""); //making space between actions for clarity
+        
+        
+        System.out.println(""); //easier to read
         System.out.println("");
         System.out.println("");
 
-        for (int i = 0; i < 12; i++)//displays the info the user entered, ive done 3 so it gets printed nicely 
+        
+        
+        for (int i = 0; i < 12; i++)//displays the info the user entered
         {
-            System.out.printf("%-12s" , months[i]);
+            System.out.printf("%-12s", monthsArray[i]);
+        }
+        System.out.println("");
+
+        for (int i = 0; i < 12; i++)
+        {
+            System.out.printf("%-12s", temperature1Array[i]);
+        }
+        System.out.println("");
+
+        for (int i = 0; i < 12; i++) 
+        {
+            System.out.printf("%-12s", temperature2Array[i]);
+        }
+        System.out.println("");
+
+        
+        System.out.println(""); //easier to read
+        System.out.println("");
+        System.out.println("");
+        
+        
+        //buble sort
+        for (int i = 0; i < 11; i++) 
+        {
+            for (int k = 0; k < 10; k++)
+            {
+                if (temperature1Array[k] > temperature1Array[k+1]) 
+                {
+                    String tmpMonth = monthsArray[k+1];
+                    int tmpTemerature1 = temperature1Array[k+1];
+                    int tmpTemerature2 = temperature2Array[k+1];
+                    
+                    monthsArray[k+1] = monthsArray[k];
+                    temperature1Array[k+1] = temperature1Array[k];
+                    temperature2Array[k+1] =  temperature2Array[k]; 
+                    
+                    monthsArray[k] = tmpMonth;
+                    temperature1Array[k] = tmpTemerature1;
+                    temperature2Array[k] = tmpTemerature2;
+                }
+            }
+
+        }
+        
+        
+         for (int i = 0; i < 12; i++)//displays the info the user entered
+        {
+            System.out.printf("%-12s", monthsArray[i]);
+        }
+        System.out.println("");
+
+        for (int i = 0; i < 12; i++)
+        {
+            System.out.printf("%-12s", temperature1Array[i]);
+        }
+        System.out.println("");
+
+        for (int i = 0; i < 12; i++) 
+        {
+            System.out.printf("%-12s", temperature2Array[i]);
         }
         System.out.println("");
         
-        for (int i = 0; i < 12; i++) {
-            System.out.printf("%-12s" , temp1[i]);
-        }
+        
+        System.out.println(""); //easier to read
         System.out.println("");
-       
-        for (int i = 0; i < 12; i++) {
-            System.out.printf("%-12s" , temp2[i]);
-        }
         System.out.println("");
-
+        
+        
+        
+        //linear search
+        System.out.print("enter the month you want to search for: ");
+        
+        String searchMonth = scanner.next();
+        
+        for(int i=0; i<12;i++)
+            {
+                if(searchMonth.equals(monthsArray[i]))
+                    {
+                        System.out.printf("%-12s", temperature1Array[i]);
+                        System.out.println("");
+                        System.out.printf("%-12s", temperature2Array[i]);
+                    }
+            }
+        
         
         
         
