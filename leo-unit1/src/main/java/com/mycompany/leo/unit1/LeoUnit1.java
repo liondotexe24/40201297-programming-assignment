@@ -36,7 +36,7 @@ public class LeoUnit1 {
         System.out.println("");
 
         
-        
+        System.out.println("data");
         for (int i = 0; i < 12; i++)//displays the info the user entered
         {
             System.out.printf("%-12s", monthsArray[i]);
@@ -62,9 +62,10 @@ public class LeoUnit1 {
         
         
         //buble sort
-        for (int i = 0; i < 11; i++) 
+        System.out.println("sorted data");
+        for (int i = 0; i < temperature1Array.length - 1 ; i++) 
         {
-            for (int k = 0; k < 10; k++)
+            for (int k = 0; k < temperature1Array.length - 1; k++)
             {
                 if (temperature1Array[k] > temperature1Array[k+1]) 
                 {
@@ -85,7 +86,7 @@ public class LeoUnit1 {
         }
         
         
-         for (int i = 0; i < 12; i++)//displays the info the user entered
+         for (int i = 0; i < 12; i++)//displays the sorted data
         {
             System.out.printf("%-12s", monthsArray[i]);
         }
