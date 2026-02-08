@@ -20,7 +20,7 @@ public class LeoUnit1 {
 
         for (int i = 0; i < 12; i++) //entering user data
         {
-            System.out.println(i); //this is for testing, remove at some point
+           
 
             System.out.print("enter the temperature " + monthsArray[i] + " for the first year: ");
             temperature1Array[i] = scanner.nextInt();
@@ -29,7 +29,7 @@ public class LeoUnit1 {
             temperature2Array[i] = scanner.nextInt();
         }
 
-        
+
         
         System.out.println(""); //easier to read
         System.out.println("");
@@ -108,7 +108,7 @@ public class LeoUnit1 {
         System.out.println("");
         System.out.println("");
         
-        
+              
         
         //linear search
         System.out.print("enter the month you want to search for: ");
